@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 20,
+  "version": 21,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -196,12 +196,13 @@
               "key": 0,
               "name": "底部卡片广告-text 匹配",
               "anyMatches": [
-                "@View[index=0] +5 View > TextView[text=\"免费阅读\"  || text=\"查看详情\" || text=\"立即阅读\" ||text=\"立即下载\"||text=\"立即参加\" || text=\"立即参与\" ||text=\"点击阅读\"||text=\"微信试玩\"||text=\"立即抢购\"]",
+                "@View[index=0] +5 View > TextView[text=\"免费阅读\"  || text=\"查看详情\" || text=\"立即阅读\" ||text=\"立即下载\"||text=\"立即参加\" || text=\"立即参与\" ||text=\"点击阅读\"||text=\"微信试玩\"||text=\"立即抢购\" || text=\"来集卡\"]",
                 "@ImageView < ViewGroup <3 ViewGroup[left=0][height=360][index=0][childCount>1]",
-                "@View[index=0][clickable=true][visibleToUser=true] < View[left=0][height=360][index=0][childCount>1] < View < ComposeView < FrameLayout < FrameLayout < FrameLayout[vid=\"fe8\"]"
+                "@View[index=0][clickable=true][visibleToUser=true] < View[left=0][height=360][index=0][childCount>1] < View < ComposeView < FrameLayout < FrameLayout < FrameLayout[left=0][height=360]"
               ],
               "snapshotUrls": [
-                "https://i.gkd.li/i/1794797862615"
+                "https://i.gkd.li/i/1794797862615",
+                "https://i.gkd.li/i/1795837735201"
               ]
             },
             {
@@ -209,10 +210,11 @@
               "name": "底部卡片广告-view 匹配",
               "anyMatches": [
                 "@ImageView < ViewGroup <3 ViewGroup[left=0][height=360][index=0][childCount>1]",
-                "@View[index=0][clickable=true][visibleToUser=true] < View[left=0][height=360][index=0][childCount>1] < View < ComposeView < FrameLayout < FrameLayout < FrameLayout[vid=\"fe8\"]"
+                "@View[index=0][clickable=true][visibleToUser=true] < View[left=0][height=360][index=0][childCount>1] < View < ComposeView < FrameLayout < FrameLayout < FrameLayout[left=0][height=360]"
               ],
               "snapshotUrls": [
-                "https://i.gkd.li/i/1794797862615"
+                "https://i.gkd.li/i/1794797862615",
+                "https://i.gkd.li/i/1795837735201"
               ]
             },
             {
