@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 21,
+  "version": 22,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -409,7 +409,43 @@
                 "[vid=\"report_title\"][text=\"不感兴趣\"][visibleToUser=true]"
               ],
               "actionDelay": 100,
-              "snapshotUrls": "https://i.gkd.li/i/1793500504264"
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1793500504264",
+                "https://i.gkd.li/i/1796569924653"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1,
+          "name": "阅读页全屏广告",
+          "enable": true,
+          "fastQuery": true,
+          "matchRoot": true,
+          "rules": [
+            {
+              "key": 0,
+              "name": "点击反馈",
+              "matches": [
+                "[vid=\"btn_ad_feedback\"][visibleToUser=true]"
+              ],
+              "snapshotUrls": "https://i.gkd.li/i/1796569623251"
+            },
+            {
+              "key": 1,
+              "name": "点击不感兴趣",
+              "preKeys": [
+                0
+              ],
+              "activityIds": "com.qimao.qmad.feedback.ReportAdActivity",
+              "matches": [
+                "[vid=\"report_title\"][text=\"不感兴趣\"][visibleToUser=true]"
+              ],
+              "actionDelay": 100,
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1793500504264",
+                "https://i.gkd.li/i/1796569924653"
+              ]
             }
           ]
         }
