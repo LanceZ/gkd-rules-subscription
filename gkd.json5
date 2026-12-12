@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 23,
+  "version": 24,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -357,6 +357,32 @@
                 "TextView[text=\"本书不再展示\"]"
               ],
               "actionDelay": 100
+            }
+          ]
+        },
+        {
+          "key": 4,
+          "name": "局部广告-阅读-弹窗广告",
+          "desc": "点击弹窗外空白处关闭",
+          "enable": true,
+          "activityIds": [
+            ".reader.ui.ReaderActivity"
+          ],
+          "rules": [
+            {
+              "key": 0,
+              "name": "惊喜券弹窗-点击空白处",
+              "matches": [
+                "@ViewGroup[childCount=0][visibleToUser=true][width>300][height>300] < ViewGroup[childCount=1][visibleToUser=true] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < LinearLayout[childCount=1] < ViewGroup[childCount=1] < FrameLayout[childCount=1] < FrameLayout[clickable=true][childCount=1][visibleToUser=true]"
+              ],
+              "position": {
+                "x": "screenWidth*0.5",
+                "y": "screenHeight*0.15"
+              },
+              "actionDelay": 100,
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797046198143"
+              ]
             }
           ]
         }
