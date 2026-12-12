@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 24,
+  "version": 25,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -374,6 +374,10 @@
               "name": "惊喜券弹窗-点击空白处",
               "matches": [
                 "@ViewGroup[childCount=0][visibleToUser=true][width>300][height>300] < ViewGroup[childCount=1][visibleToUser=true] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < FrameLayout[childCount=1] < LinearLayout[childCount=1] < ViewGroup[childCount=1] < FrameLayout[childCount=1] < FrameLayout[clickable=true][childCount=1][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "[text=\"免费看剧\" || text=\"收藏\" || text=\"点击关闭广告并退出小说\"][visibleToUser=true]",
+                "[vid=\"ttlive_player_render_view\"]"
               ],
               "position": {
                 "x": "screenWidth*0.5",
