@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 34,
+  "version": 35,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -262,7 +262,8 @@
                 "[text=\"免费看剧\" || text =\"收藏\" || text=\"点击关闭广告并退出小说\"][visibleToUser=true]"
               ],
               "excludeMatches": [
-                "[vid=\"ttlive_player_render_view\"]"
+                "[vid=\"ttlive_player_render_view\"]",
+                "[desc=\"反馈\"][visibleToUser=true]"
               ],
               "actionDelay": 100,
               "activityIds": [
@@ -427,6 +428,38 @@
               "resetMatch": "match",
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797129889568"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 5,
+          "name": "功能类-关闭阅读页游戏广告（广告密集）",
+          "desc": "游戏整页广告先点「反馈」，再在「我不想看」弹窗中点「广告密集」",
+          "enable": true,
+          "rules": [
+            {
+              "key": 0,
+              "name": "游戏整页广告-点击反馈",
+              "matches": [
+                "[text=\"点击关闭广告并退出小说\"][visibleToUser=true]",
+                "[desc=\"反馈\"][visibleToUser=true]"
+              ],
+              "actionDelay": 200,
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797185213449"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "点击广告密集",
+              "preKeys": [
+                0
+              ],
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
+              "actionDelay": 100,
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797185219442"
               ]
             }
           ]
