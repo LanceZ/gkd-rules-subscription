@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 32,
+  "version": 33,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -613,8 +613,8 @@
         },
         {
           "key": 1,
-          "name": "功能类-关闭视频广告（不感兴趣）",
-          "desc": "视频广告页先点右上角广告标记，再在我不想看弹窗中点不感兴趣，自动关闭广告",
+          "name": "功能类-关闭视频广告（广告密集）",
+          "desc": "视频广告页先点右上角广告标记，再在我不想看弹窗中点广告密集，自动关闭广告",
           "enable": true,
           "fastQuery": true,
           "actionCd": 1000,
@@ -629,12 +629,12 @@
             },
             {
               "key": 1,
-              "name": "点击不感兴趣",
+              "name": "点击广告密集",
               "preKeys": [
                 0
               ],
               "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
-              "matches": "TextView[vid=\"f7\"][text=\"不感兴趣\"][visibleToUser=true]",
+              "matches": "TextView[text=\"广告密集\"][visibleToUser=true]",
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": "https://i.gkd.li/i/1793378658823"
@@ -673,8 +673,8 @@
         },
         {
           "key": 3,
-          "name": "功能类-关闭直播广告（不感兴趣）",
-          "desc": "带右上角三点的直播广告先打开菜单，再点不感兴趣；此类广告不再自动上滑",
+          "name": "功能类-关闭直播广告（广告密集 / 减少重复出现）",
+          "desc": "带右上角菜单的直播广告和主页广告先打开菜单，再点负反馈（九宫格弹窗点广告密集，反馈弹窗点减少重复出现）；此类广告不再自动上滑",
           "enable": true,
           "fastQuery": true,
           "actionCd": 1000,
@@ -692,12 +692,12 @@
             },
             {
               "key": 1,
-              "name": "点击直播广告不感兴趣",
+              "name": "点击直播广告减少重复出现",
               "preKeys": [
                 0
               ],
               "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
-              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[vid=\"jwe\"][text=\"不感兴趣\"][visibleToUser=true]",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": "https://i.gkd.li/i/1793724410842"
@@ -712,12 +712,12 @@
             },
             {
               "key": 3,
-              "name": "点击横屏直播广告不感兴趣",
+              "name": "点击横屏直播广告减少重复出现",
               "preKeys": [
                 2
               ],
               "activityIds": "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
-              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"不感兴趣\"][visibleToUser=true]",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": "https://i.gkd.li/i/1797134411079"
@@ -740,17 +740,15 @@
             },
             {
               "key": 5,
-              "name": "点击主页广告不感兴趣",
+              "name": "点击主页广告广告密集",
               "preKeys": [
                 4
               ],
-              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"不感兴趣\"][visibleToUser=true]",
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": [
                 "https://i.gkd.li/i/1793378658823",
-                "https://i.gkd.li/i/1793724410842",
-                "https://i.gkd.li/i/1797134411079",
                 "https://i.gkd.li/i/1797144381782",
                 "https://i.gkd.li/i/1797145536048",
                 "https://i.gkd.li/i/1797148051467",
