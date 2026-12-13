@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 27,
+  "version": 28,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -591,7 +591,7 @@
               "name": "自动上滑-无菜单直播广告",
               "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
               "matches": "TextureView[vid=\"ttlive_player_render_view\"][visibleToUser=true]",
-              "excludeMatches": "[vid=\"ay1\"] > FrameLayout > ViewGroup[index=2][childCount=2] > ViewGroup[index=0][childCount=0][left>1200][top<500][visibleToUser=true]",
+              "excludeMatches": "[vid=\"ay1\"] > FrameLayout > ViewGroup[index=2][childCount=2] > ViewGroup[index=0][childCount=0][left>800][top<500][visibleToUser=true]",
               "action": "swipe",
               "swipeArg": {
                 "start": {
@@ -683,7 +683,7 @@
               "key": 0,
               "name": "点击直播广告右上角三点",
               "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
-              "matches": "[vid=\"ay1\"] > FrameLayout > ViewGroup[index=2][childCount=2] > ViewGroup[index=0][childCount=0][left>1200][top<500][visibleToUser=true]",
+              "matches": "[vid=\"ay1\"] > FrameLayout > ViewGroup[index=2][childCount=2] > ViewGroup[index=0][childCount=0][left>800][top<500][visibleToUser=true]",
               "action": "click",
               "snapshotUrls": [
                 "https://i.gkd.li/i/1793372415873",
@@ -721,6 +721,26 @@
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": "https://i.gkd.li/i/1797134411079"
+            },
+            {
+              "key": 4,
+              "name": "点击主页直播广告右上角三点",
+              "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
+              "matches": "[desc=\"点击进入直播间\"][visibleToUser=true] <<n ViewGroup > ViewGroup[childCount=2] > ViewGroup[childCount=1][visibleToUser=true]",
+              "action": "click",
+              "snapshotUrls": "https://i.gkd.li/i/1797144377973"
+            },
+            {
+              "key": 5,
+              "name": "点击主页直播广告不感兴趣",
+              "preKeys": [
+                4
+              ],
+              "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"不感兴趣\"][visibleToUser=true]",
+              "action": "click",
+              "actionDelay": 100,
+              "snapshotUrls": "https://i.gkd.li/i/1797144381782"
             }
           ]
         }
