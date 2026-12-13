@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 33,
+  "version": 34,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -742,7 +742,8 @@
               "key": 5,
               "name": "点击主页广告广告密集",
               "preKeys": [
-                4
+                4,
+                6
               ],
               "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
               "action": "click",
@@ -752,8 +753,18 @@
                 "https://i.gkd.li/i/1797144381782",
                 "https://i.gkd.li/i/1797145536048",
                 "https://i.gkd.li/i/1797148051467",
-                "https://i.gkd.li/i/1797155055378"
+                "https://i.gkd.li/i/1797155055378",
+                "https://i.gkd.li/i/1797156788615"
               ]
+            },
+            {
+              "key": 6,
+              "name": "点击主页视频广告关闭图标",
+              "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
+              "matches": "[desc=\"广告\"][visibleToUser=true] +2 ImageView[visibleToUser=true]",
+              "excludeMatches": "[desc=\"点击进入直播间\"][visibleToUser=true]",
+              "action": "click",
+              "snapshotUrls": "https://i.gkd.li/i/1797156785655"
             }
           ]
         }
