@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 25,
+  "version": 26,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -289,16 +289,40 @@
               ]
             },
             {
+              "key": 4,
+              "name": "直播整页广告-反馈",
+              "position": {
+                "left": "width*0.771",
+                "top": "height*0.039"
+              },
+              "matches": [
+                "[vid=\"ttlive_player_render_view\"][visibleToUser=true][width<1000]"
+              ],
+              "excludeMatches": [
+                "@ViewGroup[childCount=0][visibleToUser=true][width>600][height>700] < ViewGroup[childCount=1]"
+              ],
+              "actionDelay": 200,
+              "resetMatch": "match",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797129899993"
+              ]
+            },
+            {
               "key": 50,
               "name": "点击不感兴趣",
               "preKeys": [
                 0,
-                1
+                1,
+                4
               ],
               "matches": [
                 "[text=\"不感兴趣\"]"
               ],
-              "actionDelay": 100
+              "actionDelay": 100,
+              "resetMatch": "match",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797130737038"
+              ]
             }
           ]
         },
@@ -363,7 +387,7 @@
         {
           "key": 4,
           "name": "局部广告-阅读-弹窗广告",
-          "desc": "点击弹窗外空白处关闭",
+          "desc": "点击弹窗外空白处或下方 X 关闭",
           "enable": true,
           "activityIds": [
             ".reader.ui.ReaderActivity"
@@ -386,6 +410,23 @@
               "actionDelay": 100,
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797046198143"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "补贴弹窗-点击下方X",
+              "matches": [
+                "[vid=\"ttlive_player_render_view\"][visibleToUser=true][width<1000]",
+                "@ViewGroup[childCount=0][visibleToUser=true][width>600][height>700] < ViewGroup[childCount=1]"
+              ],
+              "position": {
+                "x": "screenWidth*0.5",
+                "y": "screenHeight*0.709"
+              },
+              "actionDelay": 400,
+              "resetMatch": "match",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797129889568"
               ]
             }
           ]
