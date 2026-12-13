@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 35,
+  "version": 36,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -206,10 +206,20 @@
               ]
             },
             {
+              "key": 1,
+              "name": "微信试玩卡片-点击X",
+              "matches": "@ImageView[visibleToUser=true] <n ViewGroup[clickable=true][visibleToUser=true] <n ViewGroup[clickable=true][visibleToUser=true][childCount>3]",
+              "actionDelay": 100,
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797185477765"
+              ]
+            },
+            {
               "key": 50,
               "name": "点击关闭此广告",
               "preKeys": [
-                0
+                0,
+                1
               ],
               "matches": [
                 "[text=\"关闭此广告\"]"
