@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 29,
+  "version": 30,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -725,9 +725,12 @@
             {
               "key": 4,
               "name": "点击主页直播广告右上角三点",
-              "matches": "[desc=\"点击进入直播间\"][visibleToUser=true] <<n ViewGroup > ViewGroup[childCount=2] > ViewGroup[childCount=1][visibleToUser=true]",
+              "matches": "[desc=\"点击进入直播间\"][visibleToUser=true] <<n ViewGroup > ViewGroup ImageView[visibleToUser=true][left>800][top<500]",
               "action": "click",
-              "snapshotUrls": "https://i.gkd.li/i/1797144377973"
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797144377973",
+                "https://i.gkd.li/i/1797145531858"
+              ]
             },
             {
               "key": 5,
@@ -742,7 +745,8 @@
                 "https://i.gkd.li/i/1793378658823",
                 "https://i.gkd.li/i/1793724410842",
                 "https://i.gkd.li/i/1797134411079",
-                "https://i.gkd.li/i/1797144381782"
+                "https://i.gkd.li/i/1797144381782",
+                "https://i.gkd.li/i/1797145536048"
               ]
             }
           ]
