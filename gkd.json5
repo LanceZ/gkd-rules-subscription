@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 41,
+  "version": 42,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -889,21 +889,6 @@
             {
               "key": 4,
               "name": "点击主页广告右上角菜单",
-              "preKeys": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12
-              ],
               "anyMatches": [
                 "[desc=\"点击进入直播间\"][visibleToUser=true] <<n ViewGroup > ViewGroup ImageView[visibleToUser=true][left>800][top<500]",
                 "[desc=\"广告\"][visibleToUser=true] + ImageView[visibleToUser=true]",
