@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 40,
+  "version": 41,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -889,17 +889,34 @@
             {
               "key": 4,
               "name": "点击主页广告右上角菜单",
+              "preKeys": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
               "anyMatches": [
                 "[desc=\"点击进入直播间\"][visibleToUser=true] <<n ViewGroup > ViewGroup ImageView[visibleToUser=true][left>800][top<500]",
                 "[desc=\"广告\"][visibleToUser=true] + ImageView[visibleToUser=true]",
-                "TextView[text=\"上滑继续观看短剧\"][visibleToUser=true] <<n ViewGroup > FrameLayout ViewGroup[childCount=2] > ViewGroup[index=1][childCount=1] > ImageView[visibleToUser=true]"
+                "TextView[text=\"上滑继续观看短剧\"][visibleToUser=true] <<n ViewGroup > FrameLayout ViewGroup[childCount=2] > ViewGroup[index=1][childCount=1] > ImageView[visibleToUser=true]",
+                "[vid=\"ayh\"] > FrameLayout > ViewGroup > ViewGroup > ViewGroup[index=1] > ViewGroup[index=0][childCount=0][left>800][top<500][visibleToUser=true]"
               ],
               "action": "click",
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797144377973",
                 "https://i.gkd.li/i/1797145531858",
                 "https://i.gkd.li/i/1797148048176",
-                "https://i.gkd.li/i/1797155051604"
+                "https://i.gkd.li/i/1797155051604",
+                "https://i.gkd.li/i/1797265149956"
               ]
             },
             {
@@ -995,7 +1012,8 @@
               "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
               "excludeMatches": "[text=\"广告密集\"][visibleToUser=true]",
               "action": "click",
-              "actionDelay": 100
+              "actionDelay": 100,
+              "snapshotUrls": "https://i.gkd.li/i/1797265157951"
             },
             {
               "key": 12,
