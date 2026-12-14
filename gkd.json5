@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 38,
+  "version": 39,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -330,11 +330,13 @@
               "matches": [
                 "[text=\"不感兴趣\"]"
               ],
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]"
+              ],
               "actionDelay": 100,
               "resetMatch": "match",
               "snapshotUrls": [
-                "https://i.gkd.li/i/1797130737038",
-                "https://i.gkd.li/i/1797207728824"
+                "https://i.gkd.li/i/1797130737038"
               ]
             }
           ]
