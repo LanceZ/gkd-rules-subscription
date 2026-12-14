@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 37,
+  "version": 38,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -210,6 +210,7 @@
               "name": "微信试玩卡片-点击X",
               "matches": "@ImageView[visibleToUser=true] <n ViewGroup[clickable=true][visibleToUser=true] <n ViewGroup[clickable=true][visibleToUser=true][childCount>3]",
               "actionDelay": 100,
+              "resetMatch": "match",
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797185477765"
               ]
@@ -451,14 +452,16 @@
           "rules": [
             {
               "key": 0,
-              "name": "游戏整页广告-点击反馈",
+              "name": "整页广告-点击反馈",
               "matches": [
                 "[text=\"点击关闭广告并退出小说\"][visibleToUser=true]",
                 "[desc=\"反馈\"][visibleToUser=true]"
               ],
               "actionDelay": 200,
+              "resetMatch": "match",
               "snapshotUrls": [
-                "https://i.gkd.li/i/1797185213449"
+                "https://i.gkd.li/i/1797185213449",
+                "https://i.gkd.li/i/1797215119636"
               ]
             },
             {
@@ -470,6 +473,7 @@
               ],
               "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
               "actionDelay": 100,
+              "resetMatch": "match",
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797185219442",
                 "https://i.gkd.li/i/1797207728824"
@@ -477,14 +481,17 @@
             },
             {
               "key": 2,
-              "name": "购物整页广告-点击反馈",
-              "desc": "顶部「反馈」按钮所在页是画布绘制，读不到文字，按比例定位点击",
+              "name": "购物整页广告-按坐标点击反馈",
+              "desc": "这种页面是画布绘制，读不到「反馈」文字，按比例坐标点击",
               "position": {
                 "left": "width*0.583",
                 "top": "height*0.082"
               },
               "matches": [
                 "[text=\"更多精选商品\"][visibleToUser=true]"
+              ],
+              "excludeMatches": [
+                "[desc=\"反馈\"][visibleToUser=true]"
               ],
               "actionDelay": 200,
               "resetMatch": "match",
