@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 39,
+  "version": 40,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -232,7 +232,7 @@
         {
           "key": 1,
           "name": "局部广告-阅读-整页广告",
-          "desc": "反馈、关闭或滑走",
+          "desc": "反馈、关闭或滑走；反馈弹窗按「广告密集 > 减少重复出现 > 不感兴趣」选择",
           "enable": true,
           "activityIds": [
             ".reader.ui.ReaderActivity"
@@ -331,13 +331,43 @@
                 "[text=\"不感兴趣\"]"
               ],
               "excludeMatches": [
-                "[text=\"广告密集\"][visibleToUser=true]"
+                "[text=\"广告密集\"][visibleToUser=true]",
+                "[text=\"减少重复出现\"][visibleToUser=true]"
               ],
               "actionDelay": 100,
               "resetMatch": "match",
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797130737038"
               ]
+            },
+            {
+              "key": 51,
+              "name": "点击广告密集",
+              "preKeys": [
+                0,
+                1,
+                4
+              ],
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
+              "actionDelay": 100,
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797185219442",
+                "https://i.gkd.li/i/1797207728824"
+              ]
+            },
+            {
+              "key": 52,
+              "name": "点击减少重复出现",
+              "preKeys": [
+                0,
+                1,
+                4
+              ],
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]"
+              ],
+              "actionDelay": 100
             }
           ]
         },
@@ -449,7 +479,7 @@
         {
           "key": 5,
           "name": "功能类-关闭阅读页整页广告（广告密集）",
-          "desc": "整页广告先点「反馈」，再在「我不想看」弹窗中点「广告密集」",
+          "desc": "整页广告先点「反馈」，再在弹窗中按「广告密集 > 减少重复出现 > 不感兴趣」选择",
           "enable": true,
           "rules": [
             {
@@ -499,6 +529,38 @@
               "resetMatch": "match",
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797207719931"
+              ]
+            },
+            {
+              "key": 3,
+              "name": "点击减少重复出现",
+              "preKeys": [
+                0,
+                2
+              ],
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]"
+              ],
+              "actionDelay": 100
+            },
+            {
+              "key": 4,
+              "name": "点击不感兴趣",
+              "preKeys": [
+                0,
+                2
+              ],
+              "matches": [
+                "[text=\"不感兴趣\"]"
+              ],
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]",
+                "[text=\"减少重复出现\"][visibleToUser=true]"
+              ],
+              "actionDelay": 100,
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797130737038"
               ]
             }
           ]
@@ -686,7 +748,7 @@
         {
           "key": 1,
           "name": "功能类-关闭视频广告（广告密集）",
-          "desc": "视频广告页先点右上角广告标记，再在我不想看弹窗中点广告密集，自动关闭广告",
+          "desc": "视频广告页先点右上角广告标记，再在弹窗中按「广告密集 > 减少重复出现 > 不感兴趣」选择，自动关闭广告",
           "enable": true,
           "fastQuery": true,
           "actionCd": 1000,
@@ -710,6 +772,34 @@
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": "https://i.gkd.li/i/1793378658823"
+            },
+            {
+              "key": 2,
+              "name": "点击减少重复出现",
+              "preKeys": [
+                0
+              ],
+              "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
+              "excludeMatches": "[text=\"广告密集\"][visibleToUser=true]",
+              "action": "click",
+              "actionDelay": 100,
+              "snapshotUrls": "https://i.gkd.li/i/1793724410842"
+            },
+            {
+              "key": 3,
+              "name": "点击不感兴趣",
+              "preKeys": [
+                0
+              ],
+              "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"不感兴趣\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]",
+                "[text=\"减少重复出现\"][visibleToUser=true]"
+              ],
+              "action": "click",
+              "actionDelay": 100
             }
           ]
         },
@@ -746,7 +836,7 @@
         {
           "key": 3,
           "name": "功能类-关闭直播广告（广告密集 / 减少重复出现）",
-          "desc": "带右上角菜单的直播广告和主页广告先打开菜单，再点负反馈（九宫格弹窗点广告密集，反馈弹窗点减少重复出现）；此类广告不再自动上滑",
+          "desc": "带右上角菜单的直播广告和主页广告先打开菜单，再按「广告密集 > 减少重复出现 > 不感兴趣」点负反馈；此类广告不再自动上滑",
           "enable": true,
           "fastQuery": true,
           "actionCd": 1000,
@@ -770,6 +860,7 @@
               ],
               "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
               "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
+              "excludeMatches": "[text=\"广告密集\"][visibleToUser=true]",
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": "https://i.gkd.li/i/1793724410842"
@@ -790,6 +881,7 @@
               ],
               "activityIds": "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
               "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
+              "excludeMatches": "[text=\"广告密集\"][visibleToUser=true]",
               "action": "click",
               "actionDelay": 100,
               "snapshotUrls": "https://i.gkd.li/i/1797134411079"
@@ -837,6 +929,89 @@
               "excludeMatches": "[desc=\"点击进入直播间\"][visibleToUser=true]",
               "action": "click",
               "snapshotUrls": "https://i.gkd.li/i/1797156785655"
+            },
+            {
+              "key": 7,
+              "name": "点击直播广告广告密集",
+              "preKeys": [
+                0
+              ],
+              "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
+              "action": "click",
+              "actionDelay": 100,
+              "snapshotUrls": "https://i.gkd.li/i/1793378658823"
+            },
+            {
+              "key": 8,
+              "name": "点击直播广告不感兴趣",
+              "preKeys": [
+                0
+              ],
+              "activityIds": "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"不感兴趣\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]",
+                "[text=\"减少重复出现\"][visibleToUser=true]"
+              ],
+              "action": "click",
+              "actionDelay": 100
+            },
+            {
+              "key": 9,
+              "name": "点击横屏直播广告广告密集",
+              "preKeys": [
+                2
+              ],
+              "activityIds": "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
+              "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
+              "action": "click",
+              "actionDelay": 100,
+              "snapshotUrls": "https://i.gkd.li/i/1797148051467"
+            },
+            {
+              "key": 10,
+              "name": "点击横屏直播广告不感兴趣",
+              "preKeys": [
+                2
+              ],
+              "activityIds": "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"不感兴趣\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]",
+                "[text=\"减少重复出现\"][visibleToUser=true]"
+              ],
+              "action": "click",
+              "actionDelay": 100
+            },
+            {
+              "key": 11,
+              "name": "点击主页广告减少重复出现",
+              "preKeys": [
+                4,
+                6
+              ],
+              "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"减少重复出现\"][visibleToUser=true]",
+              "excludeMatches": "[text=\"广告密集\"][visibleToUser=true]",
+              "action": "click",
+              "actionDelay": 100
+            },
+            {
+              "key": 12,
+              "name": "点击主页广告不感兴趣",
+              "preKeys": [
+                4,
+                6
+              ],
+              "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
+              "matches": "@ViewGroup[clickable=true][visibleToUser=true] > TextView[text=\"不感兴趣\"][visibleToUser=true]",
+              "excludeMatches": [
+                "[text=\"广告密集\"][visibleToUser=true]",
+                "[text=\"减少重复出现\"][visibleToUser=true]"
+              ],
+              "action": "click",
+              "actionDelay": 100
             }
           ]
         }
