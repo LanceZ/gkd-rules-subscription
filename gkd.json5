@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 36,
+  "version": 37,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -332,7 +332,8 @@
               "actionDelay": 100,
               "resetMatch": "match",
               "snapshotUrls": [
-                "https://i.gkd.li/i/1797130737038"
+                "https://i.gkd.li/i/1797130737038",
+                "https://i.gkd.li/i/1797207728824"
               ]
             }
           ]
@@ -444,8 +445,8 @@
         },
         {
           "key": 5,
-          "name": "功能类-关闭阅读页游戏广告（广告密集）",
-          "desc": "游戏整页广告先点「反馈」，再在「我不想看」弹窗中点「广告密集」",
+          "name": "功能类-关闭阅读页整页广告（广告密集）",
+          "desc": "整页广告先点「反馈」，再在「我不想看」弹窗中点「广告密集」",
           "enable": true,
           "rules": [
             {
@@ -464,12 +465,31 @@
               "key": 1,
               "name": "点击广告密集",
               "preKeys": [
-                0
+                0,
+                2
               ],
               "matches": "@[clickable=true][visibleToUser=true] > TextView[text=\"广告密集\"][visibleToUser=true]",
               "actionDelay": 100,
               "snapshotUrls": [
-                "https://i.gkd.li/i/1797185219442"
+                "https://i.gkd.li/i/1797185219442",
+                "https://i.gkd.li/i/1797207728824"
+              ]
+            },
+            {
+              "key": 2,
+              "name": "购物整页广告-点击反馈",
+              "desc": "顶部「反馈」按钮所在页是画布绘制，读不到文字，按比例定位点击",
+              "position": {
+                "left": "width*0.583",
+                "top": "height*0.082"
+              },
+              "matches": [
+                "[text=\"更多精选商品\"][visibleToUser=true]"
+              ],
+              "actionDelay": 200,
+              "resetMatch": "match",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1797207719931"
               ]
             }
           ]
