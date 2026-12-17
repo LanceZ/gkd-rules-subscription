@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 43,
+  "version": 44,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -1128,6 +1128,64 @@
                 "@TextView[text*=\"关闭\"][visibleToUser=true]",
                 "@ImageView[desc=\"关闭\"][visibleToUser=true]",
                 "@TextView[text=\"×\"][visibleToUser=true]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.zhihu.android",
+      "name": "知乎",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告",
+          "desc": "只在启动、开屏和首页跳过；避开首页搜索栏轮播热词",
+          "enable": true,
+          "fastQuery": true,
+          "matchRoot": true,
+          "matchTime": 9000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "activityIds": [
+            "com.zhihu.android.app.ui.activity.LauncherActivity",
+            "com.zhihu.android.app.ui.activity.LaunchAdActivity",
+            "com.zhihu.android.app.ui.activity.MainActivity"
+          ],
+          "rules": [
+            {
+              "key": 0,
+              "name": "快速查询",
+              "anyMatches": [
+                "[text^=\"跳\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[text*=\"跳过\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[text*=\"跳 过\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[text*=\"跳過\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[text*=\"跳 過\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[text*=\"skip\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[text*=\"Skip\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[text*=\"SKIP\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text.length<10][((text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[vid=\"tt_splash_skip_btn\"||vid=\"btn_skip\"||vid=\"skip_btn\"||vid=\"skip_button\"||vid=\"skipButton\"||vid=\"ad_skip\"||vid=\"ad_skip_btn\"||vid=\"splash_skip\"||vid=\"splash_skip_btn\"||vid=\"tme_ad_skip_button\"||vid=\"skip_ad_button\"||vid=\"splash_ad_close\"||vid=\"ksad_splash_skip_view\"||vid=\"ksad_skip_view\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][vid~=\"(?is).*skip.*\"][vid!~=\"(?is).*video.*\"][vid!~=\"(?is).*head.*\"][vid!~=\"(?is).*tail.*\"][!(text=\"帮助\")][!(text=\"取消\")][!(text*=\"退出\")][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]",
+                "[vid=\"count_down\"||vid=\"count_down_view\"||vid=\"countDown\"||vid=\"countDownView\"||vid=\"gdt_count_down_view\"||vid=\"GdtCountDownView\"||vid=\"ui_count_down\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*count.*\"&&vid~=\"(?is).*down.*\"&&!(vid~=\"(?is).*load.*\")&&!(vid~=\"(?is).*hour.*\")&&!(vid~=\"(?is).*minute.*\")&&!(vid~=\"(?is).*timing.*\")&&!(vid~=\"(?is).*add.*\")&&!(vid~=\"(?is).*ead.*\"))][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]"
+              ],
+              "excludeMatches": [
+                "[text=\"Submit\" || text=\"书签\" || text=\"NEXT\" || text=\"覆盖\" || text*=\"阅读并同意\" || ((text*=\"搜索\" || text=\"历史记录\" || text$=\"在搜\") && text.length>3 && text.length<7) || ((text$=\"设置\" || text*=\"跳过片\" || (text^=\"选择\" && (text*=\"偏好\" || text*=\"兴趣\" || text*=\"喜好\" || text*=\"行业\"))) && text.length<10)][visibleToUser=true]",
+                "[id~=\"(?is).*search.*\"] < * > [(id~=\"(?is).*clear.*\")||(id~=\"(?is).*close.*\")||(id~=\"(?is).*back.*\")||(text~=\"(?is).*取消.*\")][height>0&&width>0][top>0&&left>0]",
+                "[name!$=\".EditText\"] < * > [(id~=\"(?is).*clear.*\")||(id~=\"(?is).*close.*\")||(id~=\"(?is).*back.*\")||(text~=\"(?is).*取消.*\")][height>0&&width>0][top>0&&left>0]"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "兜底查询",
+              "matchDelay": 1000,
+              "matches": [
+                "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][((text.length<10&&(text*=\"跳过\"||text*=\"跳 过\"||text*=\"跳過\"||text*=\"跳 過\"||text~=\"(?is).*skip.*\")&&text!*=\"视频\"&&text!*=\"片头\"&&text!*=\"片尾\")||id~=\"(?is).*tt_splash_skip_btn\"||(vid~=\"(?is).*skip.*\"&&vid!~=\"(?is).*video.*\"&&vid!~=\"(?is).*head.*\"&&vid!~=\"(?is).*tail.*\"&&!(text=\"帮助\")&&!(text=\"取消\")&&!(text*=\"退出\"))||(vid~=\"(?is).*count.*\"&&vid~=\"(?is).*down.*\"&&!(vid~=\"(?is).*load.*\")&&!(vid~=\"(?is).*hour.*\")&&!(vid~=\"(?is).*minute.*\")&&!(vid~=\"(?is).*timing.*\")&&!(vid~=\"(?is).*add.*\")&&!(vid~=\"(?is).*ead.*\"))||(desc.length<10&&(desc*=\"跳过\"||desc*=\"跳過\"||desc~=\"(?is).*skip.*\")))][!(text~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][!(desc~=\"([01]?[0-9]|2[0-3])[:：][0-5][0-9]\")][id!=\"com.zhihu.android:id/text_switcher\"][id!=\"com.zhihu.android:id/second_home_preset\"][id!=\"com.zhihu.android:id/first_preset\"][id!=\"com.zhihu.android:id/second_preset\"]"
+              ],
+              "excludeMatches": [
+                "[text=\"Submit\" || text=\"书签\" || text=\"NEXT\" || text=\"覆盖\" || text*=\"阅读并同意\" || ((text*=\"搜索\" || text=\"历史记录\" || text$=\"在搜\") && text.length>3 && text.length<7) || ((text$=\"设置\" || text*=\"跳过片\" || (text^=\"选择\" && (text*=\"偏好\" || text*=\"兴趣\" || text*=\"喜好\" || text*=\"行业\"))) && text.length<10)][visibleToUser=true]",
+                "[id~=\"(?is).*search.*\"] < * > [(id~=\"(?is).*clear.*\")||(id~=\"(?is).*close.*\")||(id~=\"(?is).*back.*\")||(text~=\"(?is).*取消.*\")][height>0&&width>0][top>0&&left>0]",
+                "[name!$=\".EditText\"] < * > [(id~=\"(?is).*clear.*\")||(id~=\"(?is).*close.*\")||(id~=\"(?is).*back.*\")||(text~=\"(?is).*取消.*\")][height>0&&width>0][top>0&&left>0]"
               ]
             }
           ]
