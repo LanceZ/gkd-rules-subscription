@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 46,
+  "version": 47,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -338,10 +338,9 @@
                   "x": "screenWidth*0.15",
                   "y": "screenHeight*0.5"
                 },
-                "duration": 300
+                "duration": 200
               },
-              "actionDelay": 200,
-              "actionCd": 3000,
+              "actionCd": 1200,
               "activityIds": [
                 ".reader.ui.ReaderActivity"
               ],
