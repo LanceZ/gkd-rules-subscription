@@ -1,7 +1,7 @@
 {
   "id": 20261029,
   "name": "Lance 的 GKD 订阅",
-  "version": 45,
+  "version": 46,
   "author": "Lance",
   "updateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.json5",
   "checkUpdateUrl": "https://raw.githubusercontent.com/LanceZ/gkd-rules-subscription/main/gkd.version.json5",
@@ -320,6 +320,35 @@
               "snapshotUrls": [
                 "https://i.gkd.li/i/1797129899993"
               ]
+            },
+            {
+              "key": 5,
+              "name": "AI互动剧卡片-左滑跳过",
+              "matches": [
+                "ViewGroup[childCount=2][visibleToUser=true] > ImageView[index=0][childCount=0][visibleToUser=true]",
+                "FrameLayout[clickable=true][childCount=1][visibleToUser=true] > FrameLayout[childCount=1] > ViewGroup[childCount=1] > LinearLayout[childCount=1] > FrameLayout[childCount=1] > FrameLayout[childCount=1] > FrameLayout[childCount=1] > FrameLayout[childCount=1] > FrameLayout[focusable=true][childCount=1] > ViewGroup[childCount=2][index=0][visibleToUser=true] > ViewGroup[index=1][childCount=0][visibleToUser=true]"
+              ],
+              "action": "swipe",
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth*0.85",
+                  "y": "screenHeight*0.5"
+                },
+                "end": {
+                  "x": "screenWidth*0.15",
+                  "y": "screenHeight*0.5"
+                },
+                "duration": 300
+              },
+              "actionDelay": 200,
+              "actionCd": 3000,
+              "activityIds": [
+                ".reader.ui.ReaderActivity"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/1798526027031"
+              ],
+              "desc": "广告大图与「去试玩」按钮均无文字节点、无关闭按钮和反馈菜单，按阅读页容器内「大图+底部热区」结构左滑翻页；仅竖屏 1080×2376 快照已验证，横屏未验证"
             },
             {
               "key": 50,
